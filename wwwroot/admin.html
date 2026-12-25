@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2A41B0">
+  <title>Админ-панель — Бариста</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="logo">Бариста</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="/" class="nav__link">
+          <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 4v2M12 4v2"/></svg>
+          <span>Каталог</span>
+        </a>
+        <a href="order.html" class="nav__link">
+          <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+          <span>Заказать</span>
+        </a>
+        <a href="admin.html" class="nav__link nav__link--active">
+          <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V4h6v1M9.5 11h5M9.5 15h5"/></svg>
+          <span>Заявки</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page container container--wide">
+
+    <!-- Форма входа: видна, пока администратор не вошёл -->
+    <section id="login-section" hidden>
+      <h1 class="section-title">Вход для <span class="accent">сотрудников</span></h1>
+      <p class="page__lead">Раздел доступен только администратору кофейни.</p>
+
+      <form class="form form--narrow" id="login-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="password">Пароль</label>
+          <input class="field__control" id="password" name="password" type="password"
+                 autocomplete="current-password">
+          <p class="field__error" id="login-error" role="alert"></p>
+        </div>
+        <div class="form__actions">
+          <button class="btn" type="submit" id="login-btn">Войти</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Панель: видна только после входа -->
+    <section id="panel-section" hidden>
+      <div class="panel-head">
+        <h1 class="section-title">Заявки <span class="accent">клиентов</span></h1>
+        <button class="btn btn--small btn--outline" type="button" id="logout-btn">Выйти</button>
+      </div>
+      <p class="page__lead">Меняйте статус заявки прямо в таблице: изменение сразу сохраняется в базе данных.</p>
+
+      <div class="toolbar">
+        <label for="status-filter" class="toolbar__label">Показать:</label>
+        <select class="field__control" id="status-filter"></select>
+        <button class="btn btn--small" type="button" id="refresh-btn">Обновить</button>
+        <span class="toolbar__counter" id="counter"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Товар</th>
+              <th>Клиент</th>
+              <th>Телефон</th>
+              <th>Забрать к</th>
+              <th>Комментарий</th>
+              <th class="col-created">Создана</th>
+              <th>Статус</th>
+              <th>Действие</th>
+            </tr>
+          </thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </div>
+
+      <p class="message" id="empty" hidden>Заявок нет.</p>
+      <p class="message message--error" id="error" hidden></p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <h3 class="footer__title">Бариста</h3>
+        <p>Кофейня с заказом онлайн</p>
+      </div>
+      <div>
+        <h3 class="footer__title">Контакты</h3>
+        <p>г. Москва, ул. Примерная, д. 1</p>
+        <p>Телефон: +7 (495) 000-00-00</p>
+        <p>Почта: hello@barista.example</p>
+      </div>
+      <div>
+        <h3 class="footer__title">Часы работы</h3>
+        <p>Пн–Пт: 08:00–21:00</p>
+        <p>Сб–Вс: 09:00–22:00</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Шаблон строки таблицы. data-label нужен для мобильной версии (см. CSS) -->
+  <template id="row-template">
+    <tr>
+      <td data-label="№" class="col-id"></td>
+      <td data-label="Товар" class="col-service"></td>
+      <td data-label="Клиент" class="col-client"></td>
+      <td data-label="Телефон" class="col-phone"></td>
+      <td data-label="Забрать к" class="col-date"></td>
+      <td data-label="Комментарий" class="col-comment"></td>
+      <td data-label="Создана" class="col-created"></td>
+      <td data-label="Статус"><select class="status-select" aria-label="Статус заявки"></select></td>
+      <td data-label="Действия" class="col-actions">
+        <div class="actions">
+          <button class="btn btn--small btn--issue" type="button">Выдать</button>
+          <button class="btn btn--small btn--danger" type="button">Удалить</button>
+        </div>
+      </td>
+    </tr>
+  </template>
+
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

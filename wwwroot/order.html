@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2A41B0">
+  <title>Оформление заказа — Бариста</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="logo">Бариста</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="/" class="nav__link">
+          <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 4v2M12 4v2"/></svg>
+          <span>Каталог</span>
+        </a>
+        <a href="order.html" class="nav__link nav__link--active">
+          <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+          <span>Заказать</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page container">
+    <h1 class="section-title">Оформление <span class="accent">заказа</span></h1>
+    <p class="page__lead">Выберите позицию и время, и мы приготовим заказ к вашему приходу.</p>
+
+    <!-- novalidate отключает встроенные «пузырьки» браузера: ошибки показываем сами -->
+    <form class="form" id="order-form" novalidate>
+
+      <div class="field">
+        <label class="field__label" for="serviceId">Товар</label>
+        <select class="field__control" id="serviceId" name="serviceId">
+          <option value="">Выберите из списка…</option>
+        </select>
+        <p class="field__error"></p>
+      </div>
+
+      <p class="price-hint" id="price-hint" hidden>Стоимость: <strong id="price-value"></strong></p>
+
+      <div class="field">
+        <label class="field__label" for="clientName">Ваше имя</label>
+        <input class="field__control" id="clientName" name="clientName" type="text"
+               autocomplete="name" placeholder="Иван Петров">
+        <p class="field__error"></p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="clientPhone">Телефон</label>
+        <input class="field__control" id="clientPhone" name="clientPhone" type="tel"
+               autocomplete="tel" placeholder="+7 (999) 123-45-67">
+        <p class="field__error"></p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="orderDate">Когда забрать</label>
+        <input class="field__control" id="orderDate" name="orderDate" type="datetime-local">
+        <p class="field__error"></p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="comment">Комментарий (необязательно)</label>
+        <textarea class="field__control" id="comment" name="comment" maxlength="500"
+                  placeholder="Например: без сахара, на овсяном молоке"></textarea>
+        <p class="field__error"></p>
+      </div>
+
+      <div class="form__actions">
+        <button class="btn" type="submit" id="submit-btn">Отправить заявку</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <h3 class="footer__title">Бариста</h3>
+        <p>Кофейня с заказом онлайн</p>
+      </div>
+      <div>
+        <h3 class="footer__title">Контакты</h3>
+        <p>г. Москва, ул. Примерная, д. 1</p>
+        <p>Телефон: +7 (495) 000-00-00</p>
+        <p>Почта: hello@barista.example</p>
+      </div>
+      <div>
+        <h3 class="footer__title">Часы работы</h3>
+        <p>Пн–Пт: 08:00–21:00</p>
+        <p>Сб–Вс: 09:00–22:00</p>
+        <p><a class="footer__link" href="admin.html">Для сотрудников</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- common.js подключаем раньше order.js: order.js пользуется его функциями -->
+  <script src="js/common.js"></script>
+  <script src="js/order.js"></script>
+</body>
+</html>

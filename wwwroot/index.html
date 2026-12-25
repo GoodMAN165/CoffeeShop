@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- Без этой строки на телефоне страница рисуется «уменьшенной копией десктопа» -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2A41B0">
+  <title>Бариста — кофейня</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <!-- Шрифты: Caveat (рукописные акценты) и Manrope (текст) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="logo">Бариста</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="/" class="nav__link nav__link--active">
+          <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 4v2M12 4v2"/></svg>
+          <span>Каталог</span>
+        </a>
+        <a href="order.html" class="nav__link">
+          <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+          <span>Заказать</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero-секция: приветственный блок -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div>
+          <h1 class="hero__title">Кофе, которое стоит <span class="accent">дождаться</span></h1>
+          <p class="hero__text">
+            Свежеобжаренные зёрна и домашняя выпечка. Закажите заранее
+            и заберите к нужному времени без очереди.
+          </p>
+          <a href="#catalog" class="btn">Смотреть меню</a>
+        </div>
+        <!-- Слот иллюстрации: картинка и заглушка задаются в css/assets.css -->
+        <div class="hero__art" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Каталог: карточки подгружает catalog.js из базы данных -->
+    <section class="catalog container" id="catalog">
+      <h2 class="section-title">Наше <span class="accent">меню</span></h2>
+
+      <div class="filters">
+        <input type="search" id="search" class="filters__search"
+               placeholder="Поиск по названию или категории…" aria-label="Поиск по меню">
+        <div class="filters__categories" id="categories"></div>
+      </div>
+
+      <div class="cards" id="cards"></div>
+      <p class="message" id="empty" hidden>Ничего не найдено. Попробуйте изменить запрос.</p>
+      <p class="message message--error" id="error" hidden></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <h3 class="footer__title">Бариста</h3>
+        <p>Кофейня с заказом онлайн</p>
+      </div>
+      <div>
+        <h3 class="footer__title">Контакты</h3>
+        <p>г. Москва, ул. Примерная, д. 1</p>
+        <p>Телефон: +7 (495) 000-00-00</p>
+        <p>Почта: hello@barista.example</p>
+      </div>
+      <div>
+        <h3 class="footer__title">Часы работы</h3>
+        <p>Пн–Пт: 08:00–21:00</p>
+        <p>Сб–Вс: 09:00–22:00</p>
+        <p><a class="footer__link" href="admin.html">Для сотрудников</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Шаблон карточки: сам по себе не отображается, JS клонирует его для каждого товара -->
+  <template id="card-template">
+    <article class="card">
+      <div class="card__media"></div>
+      <div class="card__body">
+        <span class="card__category"></span>
+        <h3 class="card__title"></h3>
+        <p class="card__description"></p>
+        <div class="card__footer">
+          <span class="card__price"></span>
+          <a class="btn btn--small card__order">Заказать</a>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="js/catalog.js"></script>
+</body>
+</html>

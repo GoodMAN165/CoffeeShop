@@ -1,0 +1,235 @@
+/* =====================================================================
+   responsive.css - адаптация под планшеты и телефоны.
+   Подключается ПОСЛЕ style.css, поэтому его правила переопределяют базовые.
+
+   Устройство мы не определяем. Мы смотрим на параметры окна:
+     ширина (max-width), тип указателя (pointer), настройки пользователя (prefers-*).
+
+   Точки переключения:
+     1100px  узкий ноутбук: прячем вторичную колонку таблицы
+     1024px  планшет: компактнее отступы
+      900px  таблица заявок превращается в карточки (2 колонки)
+      640px  телефон: нижняя навигация, компактные карточки, лента категорий
+   ===================================================================== */
+
+
+/* ---------- Узкие ноутбуки: до 1100px ---------- */
+@media (max-width: 1100px) {
+  .col-created { display: none; }       /* колонка «Создана» менее важна, прячем */
+}
+
+
+/* ---------- Планшеты: до 1024px ---------- */
+@media (max-width: 1024px) {
+  .hero { padding: 48px 0; }
+  .hero__art { max-width: 280px; }
+  .catalog { padding: 40px 0 56px; }
+  .cards { gap: 18px; }
+}
+
+
+/* ---------- Таблица заявок -> карточки: до 900px ---------- */
+@media (max-width: 900px) {
+  .table-wrap { border: 0; background: transparent; overflow: visible; }
+
+  .table thead { display: none; }
+  .table,
+  .table tbody,
+  .table tr { display: block; }
+
+  /* Карточки заявок в две колонки (на телефоне ниже станет одна) */
+  .table tbody {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .table tr,
+  .table tbody tr:hover {
+    padding: 10px 16px;
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--color-card);
+  }
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    border: 0;
+    text-align: right;
+  }
+  .table td::before {                    /* подпись поля берём из атрибута data-label */
+    content: attr(data-label);
+    flex: none;
+    font-weight: 700;
+    color: var(--color-muted);
+    text-align: left;
+  }
+  .table td.col-created { display: flex; }   /* в карточке «Создана» снова показываем */
+  .col-comment { max-width: none; }
+
+  /* Кнопки действий: на всю ширину карточки, без подписи слева */
+  .table td.col-actions { display: block; padding-top: 10px; }
+  .table td.col-actions::before { content: none; }
+  .table .actions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;              /* одна кнопка занимает всю ширину, две делят поровну */
+    gap: 8px;
+  }
+}
+
+
+/* ---------- Телефоны: до 640px ---------- */
+@media (max-width: 640px) {
+  html { scroll-padding-top: 8px; }
+
+  /* Место под нижнюю навигацию + «полоска жестов» на iPhone */
+  body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+
+  /* Шапка: только логотип, по центру. Она больше не закреплена и не съедает экран */
+  .header { position: static; }
+  .header__inner { justify-content: center; padding: 10px 0; }
+  .logo { font-size: 1.3rem; }
+
+  /* Нижняя навигация в виде «таблетки» (как в мобильных приложениях) */
+  .nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 30;
+    justify-content: space-around;
+    gap: 4px;
+    padding: 6px;
+    border-radius: 999px;
+    background: var(--color-blue);
+    box-shadow: 0 8px 24px rgba(23, 34, 103, 0.35);
+  }
+  .nav__link {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 4px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+  .nav__link:hover { background: transparent; }
+  .nav__icon { display: block; }
+  .nav__link--active,
+  .nav__link--active:hover { background: var(--color-white); color: var(--color-blue); }
+
+  /* Приветственный блок компактнее */
+  .hero { padding: 28px 0 32px; }
+  .hero__inner { grid-template-columns: 1fr; gap: 12px; }
+  .hero__title { font-size: 2rem; }
+  .hero__text { margin: 12px 0 20px; font-size: 1rem; }
+  .hero__art { display: none; }          /* иллюстрацию прячем: меню должно быть видно сразу */
+
+  .catalog { padding: 24px 0 32px; }
+  .section-title { margin-bottom: 14px; font-size: 1.7rem; }
+
+  /* Поиск и категории закреплены сверху при прокрутке списка */
+  .filters {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    flex-direction: column;
+    flex-wrap: nowrap;                  /* без этого широкая лента категорий растягивает всю страницу */
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 8px 0;
+    background: var(--color-paper);
+  }
+  .filters__search { flex: none; width: 100%; }
+
+  /* Категории: одна лента, листается пальцем */
+  .filters__categories {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -16px;               /* лента доходит до краёв экрана */
+    padding-inline: 16px;
+    scrollbar-width: none;
+  }
+  .filters__categories::-webkit-scrollbar { display: none; }
+  .chip { flex: none; white-space: nowrap; }
+
+  /* Карточка товара: фото слева, текст справа (в экран помещается 3-4 позиции) */
+  .cards { grid-template-columns: 1fr; gap: 12px; }
+  .card { display: grid; grid-template-columns: 112px 1fr; }
+  .card__media {
+    aspect-ratio: auto;
+    min-height: 132px;
+    border-bottom: 0;
+    border-right: var(--border);
+  }
+  .card__media img { position: absolute; inset: 0; }
+  .card__media--empty::before { font-size: 2.5rem; }
+  .card__body { gap: 2px; padding: 12px; }
+  .card__category { font-size: 1.25rem; }
+  .card__title { font-size: 1.1rem; }
+  .card__description {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;              /* не больше двух строк описания */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.85rem;
+  }
+  .card__footer { padding-top: 8px; }
+  .card__price { padding: 4px 12px; font-size: 0.95rem; }
+
+  /* Форма */
+  .page { padding: 20px 0 32px; }
+  .page__lead { margin-bottom: 18px; }
+  .form { max-width: none; padding: 18px; }
+  .form__actions .btn { width: 100%; }
+
+  /* Админ-панель */
+  .table tbody { grid-template-columns: 1fr; }
+  .toolbar { gap: 10px; }
+  .toolbar__label { flex-basis: 100%; }   /* подпись отдельной строкой, чтобы список не обрезался */
+  .toolbar .field__control { flex: 1; min-width: 0; }
+  .toolbar__counter { width: 100%; margin-left: 0; }
+
+  /* Всплывающие уведомления встают над нижней навигацией */
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: calc(92px + env(safe-area-inset-bottom));
+    max-width: none;
+  }
+}
+
+
+/* ---------- Сенсорные экраны любого размера (телефон и планшет) ---------- */
+/* Палец толще курсора: рекомендуемый размер нажимаемой области 44px */
+@media (pointer: coarse) {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .btn--small { min-height: 40px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .nav__link { min-height: 44px; }
+  .field__control,
+  .filters__search,
+  .status-select { min-height: 44px; }
+}
+
+
+/* ---------- Пользователь просил поменьше анимации (настройка системы) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
